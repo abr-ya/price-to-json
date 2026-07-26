@@ -22,6 +22,21 @@ The system SHALL provide repeatable local commands for tests, linting, formattin
 - **WHEN** a developer runs the configured Ruff and type-checking commands
 - **THEN** the commands validate repository Python code using settings from `pyproject.toml`
 
+### Requirement: Optional OCR dependency installation
+The system SHALL separate lightweight foundation dependencies from large OCR and machine learning dependencies.
+
+#### Scenario: Lightweight development install
+- **WHEN** a developer installs the project with `.venv/bin/python -m pip install -e ".[dev]"`
+- **THEN** the install includes CLI, schema, test, lint, and type-check tooling without requiring OCR engines or PyTorch-sized packages
+
+#### Scenario: OCR install is explicit
+- **WHEN** a developer needs OCR benchmark or extraction-quality work
+- **THEN** they can install OCR dependencies with `.venv/bin/python -m pip install -e ".[ocr]"`
+
+#### Scenario: Install preflight explains cost
+- **WHEN** a developer runs the install preflight before installing optional extras
+- **THEN** it shows the resolved packages, best-effort wheel size estimates, largest expected downloads, and requires an explicit profile plus confirmation before running pip install
+
 ### Requirement: Project module organization
 The system SHALL organize application code into modules that match the planned extraction pipeline.
 

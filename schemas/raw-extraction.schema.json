@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/raw-extraction.schema.json",
+  "title": "Raw Extraction Result",
+  "type": "object",
+  "required": ["schema_version", "document", "pages"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "document": {
+      "type": "object",
+      "required": ["id", "filename", "page_count"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "filename": { "type": "string" },
+        "page_count": { "type": "integer", "minimum": 0 },
+        "primary_language": { "type": ["string", "null"] }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page_number", "tables"],
+        "additionalProperties": false,
+        "properties": {
+          "page_number": { "type": "integer", "minimum": 1 },
+          "width": { "type": ["number", "null"] },
+          "height": { "type": ["number", "null"] },
+          "tables": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/table" }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "table": {
+      "type": "object",
+      "required": ["table_index", "rows"],
+      "additionalProperties": false,
+      "properties": {
+        "table_index": { "type": "integer", "minimum": 0 },
+        "bbox": {
+          "type": ["array", "null"],
+          "items": { "type": "number" },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/cell" }
+          }
+        }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string" },
+        "row_span": { "type": "integer", "minimum": 1, "default": 1 },
+        "col_span": { "type": "integer", "minimum": 1, "default": 1 },
+        "bbox": {
+          "type": ["array", "null"],
+          "items": { "type": "number" },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "currencies": [
+    {
+      "code": "RUB",
+      "symbols": ["₽", "руб.", "руб", "RUB"]
+    },
+    {
+      "code": "USD",
+      "symbols": ["$", "USD", "долл."]
+    },
+    {
+      "code": "EUR",
+      "symbols": ["€", "EUR", "евро"]
+    }
+  ]
+}
+
