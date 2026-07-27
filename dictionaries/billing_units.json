@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "billing_units": [
+    {
+      "code": "per_flight",
+      "labels": ["per flight", "за рейс", "рейс"]
+    },
+    {
+      "code": "per_hour",
+      "labels": ["per hour", "за час", "час"]
+    },
+    {
+      "code": "per_ton",
+      "labels": ["per ton", "за тонну", "тонна"]
+    },
+    {
+      "code": "per_passenger",
+      "labels": ["per passenger", "за пассажира", "пассажир"]
+    },
+    {
+      "code": "per_operation",
+      "labels": ["per operation", "за операцию", "операция"]
+    }
+  ]
+}
+

@@ -39,6 +39,7 @@ This document defines the implementation sequence for the airport price list par
 **Scope:**
 - Python package structure (src-layout, pyproject.toml)
 - Core dependencies (Docling, PaddleOCR, OCRmyPDF, Typer, Pydantic, pytest)
+- Optional dependency split so lightweight setup works without large OCR/ML packages; prompt developers to install OCR extras only when needed
 - Development environment (pre-commit, linters, type checking)
 - Directory structure (domain/, extractors/, parsing/, validation/, etc.)
 - Initial dictionaries (aircraft.json with ~20 common models)
@@ -47,6 +48,7 @@ This document defines the implementation sequence for the airport price list par
 
 **Deliverables:**
 - Installable package (`pip install -e .`)
+- Lightweight development install (`pip install -e ".[dev]"`) that does not require OCR/ML packages
 - 2-3 sample PDF files in tests/fixtures/
 - 4-6 pages manually annotated with ground truth
 - Document analysis in docs/document-analysis.md

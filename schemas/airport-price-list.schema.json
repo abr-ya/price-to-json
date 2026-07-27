@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/airport-price-list.schema.json",
+  "title": "Airport Price List",
+  "type": "object",
+  "required": ["schema_version", "document", "price_list", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string" },
+    "document": {
+      "type": "object",
+      "required": ["id", "filename", "primary_language", "page_count"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "filename": { "type": "string" },
+        "primary_language": { "type": "string" },
+        "page_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "price_list": {
+      "type": "object",
+      "required": ["airport_name", "effective_from", "default_currency"],
+      "additionalProperties": false,
+      "properties": {
+        "airport_name": { "type": ["string", "null"] },
+        "effective_from": { "type": ["string", "null"], "format": "date" },
+        "default_currency": { "type": ["string", "null"] }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/item" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": ["id", "service", "aircraft", "price", "billing_unit", "source", "quality"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "service": {
+          "type": "object",
+          "required": ["raw_name", "normalized_name"],
+          "additionalProperties": false,
+          "properties": {
+            "raw_name": { "type": "string" },
+            "normalized_name": { "type": ["string", "null"] }
+          }
+        },
+        "aircraft": {
+          "type": "object",
+          "required": ["raw_name", "models", "group_name"],
+          "additionalProperties": false,
+          "properties": {
+            "raw_name": { "type": "string" },
+            "models": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "group_name": { "type": ["string", "null"] }
+          }
+        },
+        "price": {
+          "type": "object",
+          "required": ["raw_value", "amount", "currency"],
+          "additionalProperties": false,
+          "properties": {
+            "raw_value": { "type": "string" },
+            "amount": { "type": ["number", "null"], "minimum": 0 },
+            "currency": { "type": ["string", "null"] },
+            "vat_included": { "type": ["boolean", "null"] },
+            "corrections": {
+              "type": "array",
+              "items": { "type": "string" },
+              "default": []
+            }
+          }
+        },
+        "billing_unit": {
+          "type": "object",
+          "required": ["raw_name", "code"],
+          "additionalProperties": false,
+          "properties": {
+            "raw_name": { "type": ["string", "null"] },
+            "code": { "type": ["string", "null"] }
+          }
+        },
+        "source": {
+          "type": "object",
+          "required": ["page_number", "table_index", "row_index", "column_index"],
+          "additionalProperties": false,
+          "properties": {
+            "page_number": { "type": "integer", "minimum": 1 },
+            "table_index": { "type": "integer", "minimum": 0 },
+            "row_index": { "type": "integer", "minimum": 0 },
+            "column_index": { "type": "integer", "minimum": 0 },
+            "bbox": {
+              "type": ["array", "null"],
+              "items": { "type": "number" },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          }
+        },
+        "quality": {
+          "type": "object",
+          "required": ["status", "confidence", "review_reasons"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["accepted", "review_recommended", "review_required"]
+            },
+            "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+            "review_reasons": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

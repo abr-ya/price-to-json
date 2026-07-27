@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.1.0",
+  "aircraft": [
+    {
+      "canonical": "An-2",
+      "variants": ["Ан-2", "AN-2", "An 2"]
+    },
+    {
+      "canonical": "An-24",
+      "variants": ["Ан-24", "AN-24", "An 24"]
+    },
+    {
+      "canonical": "An-26",
+      "variants": ["Ан-26", "AN-26", "An 26"]
+    },
+    {
+      "canonical": "An-28",
+      "variants": ["Ан-28", "AN-28", "An 28"]
+    },
+    {
+      "canonical": "An-30",
+      "variants": ["Ан-30", "AN-30", "An 30"]
+    },
+    {
+      "canonical": "An-74",
+      "variants": ["Ан-74", "AN-74", "An 74"]
+    },
+    {
+      "canonical": "Yak-40",
+      "variants": ["Як-40", "YAK-40", "Yak 40"]
+    },
+    {
+      "canonical": "Yak-42",
+      "variants": ["Як-42", "YAK-42", "Yak 42"]
+    },
+    {
+      "canonical": "Tu-134",
+      "variants": ["Ту-134", "TU-134", "Tu 134"]
+    },
+    {
+      "canonical": "Tu-154",
+      "variants": ["Ту-154", "TU-154", "Tu 154"]
+    },
+    {
+      "canonical": "Il-76",
+      "variants": ["Ил-76", "IL-76", "Il 76"]
+    },
+    {
+      "canonical": "Il-96",
+      "variants": ["Ил-96", "IL-96", "Il 96"]
+    },
+    {
+      "canonical": "L-410",
+      "variants": ["Л-410", "L410", "L 410"]
+    },
+    {
+      "canonical": "Mi-8",
+      "variants": ["Ми-8", "MI-8", "Mi 8"]
+    },
+    {
+      "canonical": "Mi-26",
+      "variants": ["Ми-26", "MI-26", "Mi 26"]
+    },
+    {
+      "canonical": "Airbus A320",
+      "variants": ["A320", "А320", "Airbus-320"]
+    },
+    {
+      "canonical": "Airbus A321",
+      "variants": ["A321", "А321", "Airbus-321"]
+    },
+    {
+      "canonical": "Boeing 737",
+      "variants": ["B737", "B-737", "Боинг 737"]
+    },
+    {
+      "canonical": "Boeing 747",
+      "variants": ["B747", "B-747", "Боинг 747"]
+    },
+    {
+      "canonical": "Sukhoi Superjet 100",
+      "variants": ["SSJ100", "SSJ-100", "Суперджет 100"]
+    }
+  ]
+}
+

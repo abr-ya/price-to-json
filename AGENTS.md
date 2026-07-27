@@ -13,7 +13,7 @@ Implementation is planned as a Python 3.12 CLI package. When added, use a `src/`
 - `openspec instructions apply --change <name> --json` retrieves implementation instructions.
 - `openspec archive --change <name>` archives a completed change.
 
-Once the Python package is scaffolded, prefer standard commands: `python -m venv .venv`, `pip install -e .[dev]`, `pytest`, and the project CLI command documented in the active change.
+Use the repository-local virtual environment for all Python work: `python3.12 -m venv .venv`, `.venv/bin/python -m pip install -e ".[dev]"`, `.venv/bin/python -m pytest`, `.venv/bin/python -m ruff check .`, and `.venv/bin/python -m mypy`. Heavy OCR dependencies are optional; install them with `.venv/bin/python -m pip install -e ".[ocr]"` only when working on OCR benchmark or extraction quality.
 
 ## Coding Style & Naming Conventions
 
